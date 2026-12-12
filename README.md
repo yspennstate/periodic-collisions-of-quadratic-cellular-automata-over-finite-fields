@@ -1,6 +1,10 @@
 # Periodic collisions of quadratic cellular automata over finite fields
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25111269.svg)](https://doi.org/10.5281/zenodo.25111269)
+
 Yitzchak Shmalo
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25111269
 
 ## Abstract
 
