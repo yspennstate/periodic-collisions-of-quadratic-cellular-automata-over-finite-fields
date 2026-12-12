@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+
+\title{Periodic collisions of quadratic cellular automata over finite fields}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Haugland and Omland asked whether a proper lifting, a local rule that induces a bijection on cyclic words of every
+admissible length, can have algebraic degree two. Zixuan He showed that it cannot: for every binary local rule of
+degree exactly two and diameter $k$ there are two distinct periodic configurations with the same image, with a common
+period at most $2^{2k-3}$. We show that the common period can be taken to divide $P(k)^2$, where $P(k)$ is the least power
+of two that is at least $k$. This modulus depends only on $k$ and is less than $4k^2$, so the induced map on cyclic words
+of length $n\ge k$ is not injective whenever $n$ is a multiple of $P(k)^2$, for every such rule at once. The argument extends to a finite field
+of characteristic $p$. A cellular automaton whose local rule is a polynomial of degree exactly two is not injective when
+$p$ is odd, and also when $p=2$ if the rule contains a product of two distinct variables; the period then divides
+$P_p(k)^2$, with $P_p(k)$ the least power of $p$ that is at least $k$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $f\colon\F^k\to\F$ be a Boolean function. It defines a cellular automaton $F$ on the full shift $\F^{\Z}$ by
+$F(x)_i=f(x_i,\ldots,x_{i+k-1})$, and for every $n\ge k$ a shift-invariant map $F_n\colon\F^n\to\F^n$ on cyclic words,
+\[
+F_n(x_1,\ldots,x_n)=\bigl(f(x_1,\ldots,x_k),\,f(x_2,\ldots,x_{k+1}),\,\ldots,\,f(x_n,x_1,\ldots,x_{k-1})\bigr).
+\]
+Haugland and Omland call $f$ a \emph{proper lifting} if $f$ depends on its first and last variables (it has diameter
+$k$) and $F_n$ is a bijection for every $n\ge k$; the cellular automaton $F$ is then reversible \cite{HO26}. Such maps
+are shift-invariant S-boxes with a short local description, and they are studied for their cryptographic properties
+\cite{HO25,HO26}. The best known example is not a proper lifting: Daemen's map $\chi(x_1,x_2,x_3)=x_1+(1+x_2)x_3$, used
+in Keccak \cite{BDPV}, induces a bijection of $\F^n$ for odd $n$ and not for even $n$ \cite{Da95},
+\cite[Example~3.2(i)]{HO25}.
+An affine Boolean function is a proper lifting only when its diameter is one \cite[Proposition~1.2]{HO26}. Patt's
+function $x_2+x_1(1+x_3)x_4$ is a proper lifting of algebraic degree three, and up to elementary equivalence it is the
+only nonaffine proper lifting with $k\le4$ \cite{Pa}, \cite[Example~3.2(ii)]{HO25}; by
+stretching it Haugland and Omland obtain proper liftings of degree three of arbitrarily large diameter
+\cite[Proposition~1.3]{HO26}. They asked whether degree two is possible.
+
+\medskip\noindent\textbf{Question} (\cite[Question~2.3]{HO26}). Does there exist a proper lifting of degree $2$?
+
+\medskip
+They checked that there is none of diameter at most seven, and that no composition of two proper liftings of degree at
+most six has degree two \cite[Question~2.3]{HO26}; the last of their concluding problems asks the same question
+together with the least possible degree as a function of the diameter. For radius two, that is $k=5$, Fu proved that
+every rule of degree exactly two is non-injective on every cyclic word of length $n\ge 8$ divisible by four
+\cite[Theorem~9.4 and Corollary~9.5]{Fu}, by a structural classification of the $65{,}472$ such rules together with a
+finite certificate. Over the fields $\Z/p\Z$ with $p\ge 3$, Ben~Ramdhane, Dennunzio, Margara and Menara showed that a
+cellular automaton whose local rule is a quadratic form is not surjective \cite[Corollary~1]{BDMM}. Their pairing
+argument uses $f(-u)=f(u)$ and has no binary analogue.
+
+Zixuan He answered the question in the negative for every diameter \cite[Theorem~1]{He}. For a rule of degree exactly
+two he chooses the difference of two configurations so that, in the equation for equal images, the leftmost variable of the
+quadratic part has coefficient one at every site, and then solves for the base configuration one site at a time. This
+gives two distinct periodic configurations with the same image, which collide on a cyclic word of some length $n$ with
+$k\le n<k+2^{2k-3}$, and also on cyclic words whose length is an admissible multiple of their common period. That
+period depends on the rule and is bounded by $2^{2k-3}$. We follow the same two steps and treat each of them as the
+iteration of an affine map of a vector space over $\F$ (Lemma~\ref{lem:affine}). This bounds the periods by powers of
+two not exceeding $P(k)$, so that one modulus $P(k)^2<4k^2$, depending only on $k$, serves for every rule of diameter
+$k$ (Theorem~\ref{thm:period}); for $k\ge4$ it is smaller than $2^{2k-3}$. The argument carries over to finite fields
+(Theorem~\ref{thm:fields}).
+
+Write the local rule in algebraic normal form, that is, as a multilinear polynomial over $\F$, and let its degree be its
+total degree.
+
+\begin{theorem}[He \cite{He}]\label{thm:full}
+Let $k\ge2$ and let $f\in\F[z_0,\ldots,z_{k-1}]$ be multilinear of degree exactly two. Then the cellular automaton
+$F\colon\F^{\Z}\to\F^{\Z}$, $F(x)_i=f(x_i,\ldots,x_{i+k-1})$, is not injective.
+\end{theorem}
+
+For $m\ge1$ let $P(m)$ be the least power of two with $P(m)\ge m$.
+
+\begin{theorem}\label{thm:period}
+Under the hypotheses of Theorem~\ref{thm:full} there are two distinct configurations $x\ne y$ in $\F^{\Z}$ with
+$F(x)=F(y)$ that are both periodic with a common period dividing $P(k)^2$. Consequently, for every $n\ge k$ that is a
+multiple of $P(k)^2$, the map $F_n$ on cyclic words of length $n$ is not injective.
+\end{theorem}
+
+The period is described more precisely in Theorem~\ref{thm:period2}. For $k=5$ Fu's theorem gives the stronger
+conclusion that every length $n\ge8$ divisible by four works; Theorem~\ref{thm:period} applies to every $k$, and its
+lengths are the multiples of a modulus that grows quadratically in $k$.
+
+The first two statements of the following corollary are the consequence that Zixuan He draws from
+Theorem~\ref{thm:full} \cite{He}, and the last one combines them with the proper liftings of degree three of
+Haugland and Omland \cite[Proposition~1.3]{HO26}.
+
+\begin{corollary}\label{cor:lifting}
+A Boolean function of diameter at least two and algebraic degree at most two is not a proper lifting. In particular
+there is no proper lifting of degree two, and the least algebraic degree of a proper lifting of diameter $k\ge 2$ is at
+least three. For every $k\equiv1\pmod 3$ with $k\ge4$ it is equal to three.
+\end{corollary}
+
+\begin{proof}
+A function of diameter at least two is not constant. If its degree is one, it is affine and is not a proper lifting by
+\cite[Proposition~1.2]{HO26}. If its degree is two, Theorem~\ref{thm:period} with $n=P(k)^2\ge k$ shows that $F_n$ is
+not a bijection. Patt's function has diameter four and degree three, and the stretched functions $f_s$ of
+\cite[Proposition~1.3]{HO26} built from it have diameter $3s+1$ and the same degree.
+\end{proof}
+
+\begin{example}\label{ex:chi}
+For $\chi(z_0,z_1,z_2)=z_0+(1+z_1)z_2$ the direction $d$ used in the proofs below is the all-ones configuration, and
+$x=\ldots0101\ldots$, of period two, is one solution. Both $x$ and $x+d=\ldots1010\ldots$ are mapped to the zero
+configuration, so $\chi$ already fails on cyclic words of length four. The bound $P(3)^2=16$ of
+Theorem~\ref{thm:period} is not sharp here, and Problem~\ref{op:sharp} below asks how far it is from sharp in general.
+Since $\chi$ is injective on cyclic words of every odd length, the divisibility condition in
+Theorem~\ref{thm:period} cannot be replaced by $n$ large.
+\end{example}
+
+Section~\ref{sec:fields} extends Theorems~\ref{thm:full} and~\ref{thm:period} to a finite field $\mathbb F_q$: every
+cellular automaton with a polynomial local rule of degree exactly two is non-injective when $q$ is odd, and when $q$ is
+even and the rule has a monomial $z_jz_h$ with $j\ne h$ (Theorem~\ref{thm:fields}).
+
+The proof uses the idea of \cite{He}. For a direction $d$, the difference $F(x+d)_i+F(x)_i$ of a rule of degree two is an affine
+function of $x$, and $d$ can be chosen so that the last variable of $x$ in it appears with coefficient one at every
+site. The equation $F(x+d)=F(x)$ can then be solved one site at a time. For the periodic statement both choices are
+made by iterating affine maps of $\F^m$, which have points of period a power of two (Lemma~\ref{lem:affine}).
+
+\section{Proof of Theorem~\ref{thm:full}}\label{sec:full}
+
+Write
+\[
+f(z)=c+\sum_{j=0}^{k-1}b_jz_j+\sum_{0\le j<h\le k-1}a_{jh}z_jz_h,\qquad c,b_j,a_{jh}\in\F .
+\]
+Since $f$ has degree two, some $a_{jh}$ equals one. Let $r$ be the largest $h$ for which $a_{jh}=1$ for some $j$, and let
+$S=\{j<r: a_{jr}=1\}$. Then $1\le r\le k-1$ and $S\ne\varnothing$.
+
+\emph{The direction.} We claim that there is $d\in\F^{\Z}$ with
+\begin{equation}\label{eq:d}
+\sum_{j\in S}d_{i+j}=1\qquad\text{for every } i\in\Z .
+\end{equation}
+Let $s=\max S$. For a finite interval $\alpha\le i\le\beta$ of sites, assign the bits $d_t$ with $t<\alpha+s$
+arbitrarily and then, for $i=\alpha,\alpha+1,\ldots,\beta$ in turn, choose $d_{i+s}$ so that \eqref{eq:d} holds at $i$;
+this is possible because every other bit in that equation has a smaller index. Each condition \eqref{eq:d} defines a
+closed subset of the compact space $\F^{\Z}$, and we have shown that finitely many of them have a common point, so all
+of them do. A solution of \eqref{eq:d} is not zero.
+
+\emph{The difference.} Fix such a $d$. For every $x\in\F^{\Z}$ and $i\in\Z$,
+\begin{equation}\label{eq:diff}
+F(x+d)_i+F(x)_i=\sum_{j=0}^{k-1}b_jd_{i+j}+\sum_{j<h}a_{jh}\bigl(d_{i+j}x_{i+h}+x_{i+j}d_{i+h}+d_{i+j}d_{i+h}\bigr).
+\end{equation}
+Every $x$-coordinate in \eqref{eq:diff} is of the form $x_{i+h}$ or $x_{i+j}$ with $a_{jh}=1$, so its index is at most
+$i+r$. The coordinate $x_{i+r}$ occurs only in the terms $a_{jr}d_{i+j}x_{i+r}$ with $j\in S$, because $a_{rh}=0$ for
+$h>r$; its coefficient is the left side of \eqref{eq:d}, which is one. Hence the condition that \eqref{eq:diff}
+vanishes at site $i$ has the form
+\begin{equation}\label{eq:solve}
+x_{i+r}=\lambda_i(x_i,\ldots,x_{i+r-1}),
+\end{equation}
+with $\lambda_i$ affine and depending on $d$. On a finite interval of sites, assign the bits $x_t$ with $t$ below the
+first index $i+r$ arbitrarily and solve \eqref{eq:solve} for $x_{i+r}$ in increasing order of $i$. These conditions are
+closed as before, so some $x\in\F^{\Z}$ satisfies \eqref{eq:solve} at every site. Then $F(x+d)=F(x)$ and $x+d\ne x$.
+\qed
+
+\section{Periodic collisions}\label{sec:period}
+
+\begin{lemma}\label{lem:affine}
+Let $m\ge0$ and let $T\colon\F^m\to\F^m$ be affine. Then $T^{P(m+1)}$, the $P(m+1)$-fold iterate of $T$, has a fixed
+point.
+\end{lemma}
+
+\begin{proof}
+Write $T(w)=Aw+b$ with $A$ linear. On $V=\F^{m+1}$ let $U(w,t)=(Aw+tb,t)$, so that $U(w,1)=(T(w),1)$, and let
+$H=U+I$. The last coordinate of $H(w,t)$ is $0$. The images $H^jV$ decrease with $j$ and become constant from some
+$j\le m+1$ on, so $W=H^{m+1}V$ satisfies $HW=W$, and $H$ is invertible on $W$. Every vector of $W$ has last coordinate
+$0$. Let $v=(0,1)$ and choose $u\in W$ with $H^{m+1}u=H^{m+1}v$. Then $v+u$ has last coordinate one and lies in the
+kernel of $H^{m+1}$. Put $Q=P(m+1)$. Since $U$ and $I$ commute and $Q$ is a power of two, $U^Q+I=(U+I)^Q=H^Q$ over
+$\F$, and $Q\ge m+1$, so $U^Q(v+u)=v+u$. Writing $v+u=(w,1)$ we get $T^Q(w)=w$.
+\end{proof}
+
+\begin{theorem}\label{thm:period2}
+Let $f$, $r$ and $S$ be as in Section~\ref{sec:full}, and let $\ell=\max S-\min S$. There are distinct $x,y\in\F^{\Z}$
+with $F(x)=F(y)$, both periodic with common period $N=P(\ell+1)\,P(r+1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{A periodic direction.} Let $a=\min S$, $b=\max S$ and $p=P(\ell+1)$. If $\ell=0$, the constant configuration
+$d=1$ satisfies \eqref{eq:d}. If $\ell\ge1$, then \eqref{eq:d} at site $i$ reads
+$d_{i+b}=1+\sum_{j\in S,\,j<b}d_{i+j}$, which expresses $d_{i+b}$ affinely in terms of $(d_{i+a},\ldots,d_{i+b-1})$. The
+map $(d_{i+a},\ldots,d_{i+b-1})\mapsto(d_{i+a+1},\ldots,d_{i+b})$ is therefore an affine map $T$ of $\F^\ell$, the same
+for every $i$. By Lemma~\ref{lem:affine} some $w\in\F^\ell$ satisfies $T^p(w)=w$. Starting from $w$ and following the
+orbit of $T$, and repeating it with period $p$, gives a $p$-periodic configuration $d$ that satisfies \eqref{eq:d},
+because consecutive states overlap in $\ell-1$ coordinates. In both cases $d$ is nonzero and its period divides $p$.
+
+\emph{A periodic solution.} Split a window of $k$ bits as $(u,t,v)$, where $u\in\F^r$ is the first $r$ bits, $t$ is the
+bit in position $r$, and $v$ is the rest. As no monomial of degree two involves a position after $r$,
+\[
+f(u,t,v)=g(u)+L(u)\,t+J(v),\qquad L(u)=b_r+\sum_{j\in S}u_j ,
+\]
+with $g$ of degree at most two and $J$ linear ($J=0$ if $r=k-1$). At site $i$ let $u,t,v$ be the corresponding blocks of
+$x$ and let $\delta_i$, $\epsilon_i$, $\eta_i$ be the blocks of $d$ in the same positions. By \eqref{eq:d},
+$L(u+\delta_i)=L(u)+1$. So the equality $f(u,t,v)=f(u+\delta_i,t+\epsilon_i,v+\eta_i)$ holds if and only if
+\[
+t=g(u)+g(u+\delta_i)+L(u+\delta_i)\,\epsilon_i+J(\eta_i).
+\]
+In $g(u)+g(u+\delta_i)$ each product $u_ju_h$ cancels, so the right-hand side is an affine function of $u$; this is the
+map $\lambda_i$ of \eqref{eq:solve}, and its coefficients depend on $i$ only through $d$, so they are $p$-periodic in
+$i$. Composing the $p$ single-site updates $(x_i,\ldots,x_{i+r-1})\mapsto(x_{i+1},\ldots,x_{i+r})$, for
+$i=0,1,\ldots,p-1$, gives an affine map of $\F^r$. By Lemma~\ref{lem:affine} its $P(r+1)$-fold iterate has a fixed point.
+Starting the updates from that point and repeating, we obtain an $N$-periodic $x$ satisfying \eqref{eq:solve} at every
+site. With $y=x+d$ we have $F(x)=F(y)$, $x\ne y$, and both have period $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+Both $\ell+1$ and $r+1$ are at most $k$, so $P(\ell+1)$ and $P(r+1)$ are powers of two not exceeding $P(k)$, and $N$
+divides $P(k)^2$. If $n\ge k$ is a multiple of $N$, then $F_n$ applied to one period of an $n$-periodic configuration is
+one period of its image under $F$. One period of $x$ and one period of $y$ are therefore distinct cyclic words of length
+$n$ with the same image under $F_n$.
+\end{proof}
+
+Theorem~\ref{thm:period2} gives $N\le P(k)^2$, and in particular $N\le 32$ for $k=5$. The script described at the end of
+the paper finds, for each of the $65{,}472$ rules of degree exactly two with $k\le5$, the least common period of a
+colliding pair, by exhaustive search over periods up to eight; it is at most seven for every one of them.
+
+\section{Other finite fields}\label{sec:fields}
+
+The argument uses only two facts: the difference $F(x+d)_i-F(x)_i$ of a rule of degree two is affine in $x$, and $d$
+can be chosen so that the last coordinate of $x$ in it has coefficient one at every site. Both hold over every finite
+field, with one exception in characteristic two.
+
+Let $q$ be a power of a prime $p$, and let $f\colon\mathbb F_q^k\to\mathbb F_q$ be a polynomial function of degree less
+than $q$ in each variable and of total degree exactly two,
+\[
+f(z)=c+\sum_{j=0}^{k-1}b_jz_j+\sum_{0\le j\le h\le k-1}a_{jh}z_jz_h .
+\]
+It defines a cellular automaton $F$ on $\mathbb F_q^{\Z}$ and maps $F_n$ on cyclic words as before. For $m\ge1$ let
+$P_p(m)$ be the least power of $p$ that is at least $m$.
+
+\begin{theorem}\label{thm:fields}
+Suppose that $p$ is odd, or that $p=2$ and $a_{jh}\ne0$ for some $j<h$. Then $F$ is not injective. More precisely, there
+are distinct $x,y\in\mathbb F_q^{\Z}$ with $F(x)=F(y)$, both periodic with a common period dividing $P_p(k)^2$, and
+$F_n$ is not injective for every $n\ge k$ that is a multiple of $P_p(k)^2$.
+\end{theorem}
+
+\begin{proof}
+If $p$ is odd, let $r$ be the largest $h$ with $a_{jh}\ne0$ for some $j\le h$; if $p=2$, let $r$ be the largest $h$
+with $a_{jh}\ne0$ for some $j<h$. For $d\in\mathbb F_q^{\Z}$,
+\[
+F(x+d)_i-F(x)_i=\sum_j b_jd_{i+j}+\sum_{j<h}a_{jh}\bigl(d_{i+j}x_{i+h}+x_{i+j}d_{i+h}+d_{i+j}d_{i+h}\bigr)
++\sum_h a_{hh}\bigl(2d_{i+h}x_{i+h}+d_{i+h}^2\bigr).
+\]
+When $p=2$ the last sum contains no coordinate of $x$. In both cases every coordinate of $x$ in this expression has
+index at most $i+r$, and the coefficient of $x_{i+r}$ is
+\[
+\gamma_i(d)=\sum_{j<r}a_{jr}d_{i+j}+2a_{rr}d_{i+r}.
+\]
+If $p$ is odd and $a_{rr}\ne0$, the equation $\gamma_i(d)=1$ determines $d_{i+r}$ affinely from $d_{i+j}$, $j<r$, since
+$2a_{rr}$ is invertible. Otherwise $S=\{j<r:a_{jr}\ne0\}$ is not empty and $\gamma_i(d)=1$ determines $d_{i+\max S}$
+affinely from $d_{i+j}$, $j\in S$, $j<\max S$. In either case the equations $\gamma_i(d)=1$ for all $i$ form an affine
+recurrence of order at most $k-1$ with the same coefficients at every site. For such $d$ the equation
+$F(x+d)_i=F(x)_i$ has the form $x_{i+r}=\lambda_i(x_i,\ldots,x_{i+r-1})$, with $\lambda_i$ affine and with coefficients
+given by the same polynomials in $d_i,\ldots,d_{i+k-1}$ at every site. The proofs in Sections~\ref{sec:full}
+and~\ref{sec:period} use only these properties, and they apply with one change in Lemma~\ref{lem:affine}: over $\mathbb F_q$ the identity
+$U^Q-I=(U-I)^Q$ holds when $Q$ is a power of $p$, because the binomial coefficients $\binom{Q}{i}$ with $0<i<Q$ are
+divisible by $p$, so $P(m+1)$ is replaced by $P_p(m+1)$. A solution $d$ of $\gamma_i(d)=1$ is not zero.
+\end{proof}
+
+The exception is necessary. Over $\mathbb F_4$ the rule $f(z_0)=z_0^2$ has degree two, and $F_n$ applies the Frobenius
+automorphism to each coordinate, so it is a bijection for every $n$. In characteristic two a rule of degree two without
+mixed monomial is additive, and such a rule can be injective.
+For $q=p$ odd and a local rule that is a quadratic form, Ben~Ramdhane, Dennunzio, Margara and Menara proved the stronger
+statement that $F$ is not surjective \cite[Corollary~1]{BDMM}. Theorem~\ref{thm:fields} gives only non-injectivity, but
+it needs no homogeneity, and a rule of degree two such as $z_0^2+z_1$ is surjective, since it is permutive in its last
+variable.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item\label{op:sharp} \emph{The least period.} Let $\pi(f)$ be the least common period of two distinct periodic
+configurations with the same image. Theorem~\ref{thm:period} gives $\pi(f)\le P(k)^2<4k^2$. Is $\pi(f)\le Ck$ for a
+constant $C$? The script described below finds that the largest value of $\pi(f)$ over all binary rules of degree two
+and diameter $k$ is $2$, $4$, $5$ and $7$ for $k=2,3,4,5$, so $\pi(f)\le k+2$ for $k\le5$; is that true for every $k$? The proof cannot give a better bound than a product of two powers of two: Lemma~\ref{lem:affine}
+is applied once to $d$ and once to $x$, it yields only periods that are powers of two, and the true least period can be
+odd.
+
+\item\label{op:lengths} \emph{Which lengths.} For a binary rule $f$ of degree two let $\mathcal N(f)$ be the set of
+$n\ge k$ for which $F_n$ is not injective; its complement is the set of \cite[Question~2.1(i)]{HO25}. If
+$n\in\mathcal N(f)$ then every multiple of $n$ lies in $\mathcal N(f)$, and for $\chi$ the set is the even numbers.
+For every binary rule of degree two with $k\le5$, the script \texttt{check\_lengths.py} finds that
+$\mathcal N(f)$ contains $8$, $12$ and $16$, in agreement with Fu's theorem for $k=5$ \cite{Fu}. It contains $4$
+except for $24$ rules with $k=4$, and it can miss even lengths that are not multiples of four: for $k=5$ the length
+$6$ is missed by $308$ rules, and four rules with $k=5$ have $\mathcal N(f)\cap[5,16]=\{8,12,16\}$. Does
+$\mathcal N(f)$ contain every multiple of four that is at least $\max(k,8)$? Theorem~\ref{thm:period} gives only
+the multiples of $P(k)^2$. The proof cannot do better than Lemma~\ref{lem:affine}, and that lemma is sharp: if $A$ is a
+single unipotent Jordan block of size $m$ and $b$ is not in the image of $A+I$, then no point of $\F^m$ has period
+less than $P(m+1)$ under $w\mapsto Aw+b$. A better length bound needs a choice of $d$ and $x$ adapted to the rule.
+
+\item\label{op:almost} \emph{How far from injective.} Haugland and Omland call $f$ an almost lifting when the number of
+preimages of a point under $F_n$ is bounded independently of $n$ \cite[Definition~3.1]{HO25}; $\chi$ is one, with at
+most three preimages. Is there an almost lifting of degree two whose maps $F_n$ are at most two-to-one for every $n$?
+The proof produces one colliding pair at a time and gives no information on the largest fibre.
+
+\item\label{op:surj} \emph{Surjectivity.} Which binary rules of degree two define surjective cellular automata? The map
+$\chi$ is surjective: every periodic configuration of odd period is in its image, these are dense, and the image of a
+cellular automaton is closed. By the Garden of Eden theorem \cite{Moore,Myhill} a cellular automaton fails to be
+surjective exactly when two configurations that differ at finitely many sites have the same image. The configurations
+$x$ and $x+d$ constructed above differ at infinitely many sites, since $d$ satisfies \eqref{eq:d}, so the proof says
+nothing about surjectivity.
+
+\item\label{op:degree} \emph{The least degree by diameter.} By Corollary~\ref{cor:lifting} a proper lifting has degree
+at least three, and degree three occurs for $k=4$, for $k=6$ \cite[Section~2]{HO26} and for every $k\equiv1\pmod3$. In
+the classification of proper liftings of diameter at most six \cite{HO26}, diameter five occurs only with degree four.
+Is there a proper lifting of degree three of every diameter $k\ge6$? Haugland and Omland ask for the least degree as a
+function of the diameter \cite{HO26}. Theorem~\ref{thm:full} gives the lower bound three and no information on which
+diameters attain it; stretching \cite[Proposition~1.3]{HO26} keeps the degree but reaches only the diameters
+$(k_0-1)s+1$.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. Two scripts, in Python~3 with its standard library, are distributed with the
+source files, and their output is \texttt{CHECK.log}. The script \texttt{check\_collisions.py} checks, for every
+binary rule of degree exactly two in at most five variables, that some ring length at most eight carries two distinct
+words with the same image, and records the least such length. It also solves, on rings of the lengths $p$ and $N$ of
+Theorem~\ref{thm:period2}, the linear equations for $d$ and $x$, for these rules and for random rules in up to $32$
+variables, and checks that the solutions collide; and it checks Lemma~\ref{lem:affine} for all affine maps of $\F^m$ with
+$m\le3$. The script \texttt{check\_lengths.py} lists, for every binary rule of degree exactly two and diameter $k\le5$,
+the lengths $n\le16$ at which $F_n$ is not injective. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BDMM}
+F.~Ben~Ramdhane, A.~Dennunzio, L.~Margara and G.~Menara, \emph{Structural properties of non-linear cellular automata:
+permutivity, surjectivity and reversibility}, preprint, arXiv:2504.15949v3, 2026.
+\url{https://arxiv.org/abs/2504.15949}
+
+\bibitem{BDPV}
+G.~Bertoni, J.~Daemen, M.~Peeters and G.~Van~Assche, \emph{Keccak sponge function family main document}, submission to
+NIST (Round~2), 2009.
+
+\bibitem{Da95}
+J.~Daemen, \emph{Cipher and hash function design strategies based on linear and differential cryptanalysis}, PhD
+thesis, KU Leuven, 1995.
+
+\bibitem{Fu}
+H.~Fu, \emph{Finite-ring obstructions for quadratic binary radius-two cellular automata}, preprint, arXiv:2609.35921v1,
+2026. \url{https://arxiv.org/abs/2609.35921}
+
+\bibitem{He}
+Z.~He, \emph{Periodic collisions for exactly quadratic Boolean rules at every diameter}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25029159}
+
+\bibitem{HO25}
+J.~K.~Haugland and T.~Omland, \emph{Shift-invariant transformations and almost liftings}, Cryptogr.\ Commun.\
+\textbf{18} (2026), no.~3, 705--726. \url{https://doi.org/10.1007/s12095-025-00848-w}; arXiv:2407.11931. Numbered statements
+are cited from the arXiv version.
+
+\bibitem{HO26}
+J.~K.~Haugland and T.~Omland, \emph{New classes of reversible cellular automata}, Des.\ Codes Cryptogr.\ \textbf{94}
+(2026), Paper No.~131. \url{https://doi.org/10.1007/s10623-026-01869-z}; arXiv:2411.00721.
+
+\bibitem{Moore}
+E.~F.~Moore, \emph{Machine models of self-reproduction}, in: Mathematical Problems in the Biological Sciences, Proc.\
+Sympos.\ Appl.\ Math.\ \textbf{14}, Amer.\ Math.\ Soc., Providence, RI, 1962, 17--33.
+
+\bibitem{Myhill}
+J.~Myhill, \emph{The converse of Moore's Garden-of-Eden theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{14} (1963),
+685--686. \url{https://doi.org/10.1090/S0002-9939-1963-0155764-9}
+
+\bibitem{Pa}
+Y.~N.~Patt, \emph{Injections of neighborhood size three and four on the set of configurations from the infinite
+one-dimensional tessellation automata of two-state cells}, unpublished report, 1971.
+\url{https://apps.dtic.mil/sti/citations/AD0748072}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~2.3 of \cite{HO26} was taken. Two OpenAI Codex sessions (model
+gpt-6.2-sol) worked on it: one proposed Theorem~\ref{thm:period2} and Lemma~\ref{lem:affine} and the proof of
+Theorem~\ref{thm:full} given here, wrote these proofs and wrote the script \texttt{check\_collisions.py}; the other refereed them once, working from the
+manuscript alone, gave a second derivation of the period bound and wrote a check of its own. A Claude Opus 5.5
+(Anthropic) session, consulting a second Claude model acting as reviewer, checked the proofs line by line and the
+citations against the sources, proposed and proved Theorem~\ref{thm:fields}, wrote the script
+\texttt{check\_lengths.py}, and wrote the present text, including Corollary~\ref{cor:lifting}, Example~\ref{ex:chi}
+and the open problems. The question, the definitions of proper and almost liftings and the computations for diameter
+at most seven are due to Haugland and Omland \cite{HO25,HO26}. Patt found his function \cite{Pa}, and Daemen studied
+$\chi$ \cite{Da95}. Zixuan He proved Theorem~\ref{thm:full}, and the choice of the difference of the two configurations in our proofs
+is his \cite{He}. Fu proved the case $k=5$ for all lengths divisible by four \cite{Fu}. Ben~Ramdhane, Dennunzio,
+Margara and Menara proved non-surjectivity for quadratic forms over $\mathbb F_p$ with $p$ odd \cite{BDMM}. The contribution of this paper is Theorems~\ref{thm:period}, \ref{thm:period2}
+and~\ref{thm:fields}. No proof assistant was used. The human author directed and authorized the final release
+of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}

@@ -1,0 +1,94 @@
+== python3 check_collisions.py
+Python 3.9.25
+seed=123 exhaustive_widths=2..5 ring_lengths=1..8 sampled_widths=(6, 8, 12, 16, 32)
+exhaustive width=2 rules=8 first_period_counts={1: 4, 2: 4}
+exhaustive width=3 rules=112 first_period_counts={1: 56, 2: 32, 3: 10, 4: 14}
+exhaustive width=4 rules=2016 first_period_counts={1: 1008, 2: 512, 3: 220, 4: 240, 5: 36}
+exhaustive width=5 rules=65472 first_period_counts={1: 32736, 2: 16384, 3: 7160, 4: 7936, 5: 1168, 6: 80, 7: 8}
+boundary 'single partner' difference_period=1 common_period=2
+boundary 'trailing affine slots and dummy gaps' difference_period=1 common_period=8
+boundary 'even partner count' difference_period=2 common_period=8
+boundary 'four consecutive partners' difference_period=4 common_period=32
+boundary all-ones direction obstruction, ring-one exception, cubic involution, and non-multilinear identity verified
+affine lemma dimension=0 maps=1 iterations=1
+affine lemma dimension=1 maps=4 iterations=2
+affine lemma dimension=2 maps=64 iterations=4
+affine lemma dimension=3 maps=4096 iterations=4
+sampled width=6 rules=48 largest_constructed_period=64
+sampled width=8 rules=48 largest_constructed_period=64
+sampled width=12 rules=48 largest_constructed_period=256
+sampled width=16 rules=48 largest_constructed_period=256
+sampled width=32 rules=48 largest_constructed_period=1024
+all checks passed
+exit 0
+== python3 check_lengths.py 16 8
+NMAX=16
+k=2 rules=4 first_length={1: 2, 2: 2}
+k=2 rules_noninjective_at_n={1: 2, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 8: 4, 9: 4, 10: 4, 11: 4, 12: 4, 13: 4, 14: 4, 15: 4, 16: 4}
+k=2 every_multiple_of_4_from_k=4 every_even_from_k=4 distinct_patterns=2
+  pattern count=2 lengths=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=2 lengths=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+k=2 example_rules_with_largest_first_length (ANF bit masks over monomials [(0,), (1,), (0, 1)]): [4, 7]
+k=3 rules=48 first_length={1: 24, 2: 12, 3: 5, 4: 7}
+k=3 rules_noninjective_at_n={1: 24, 2: 36, 3: 33, 4: 48, 5: 44, 6: 48, 7: 44, 8: 48, 9: 44, 10: 48, 11: 44, 12: 48, 13: 44, 14: 48, 15: 44, 16: 48}
+k=3 every_multiple_of_4_from_k=48 every_even_from_k=48 distinct_patterns=6
+  pattern count=24 lengths=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=7 lengths=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=5 lengths=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[2, 4, 6, 8, 10, 12, 14, 16]
+  pattern count=4 lengths=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+k=3 example_rules_with_largest_first_length (ANF bit masks over monomials [(0,), (1,), (2,), (0, 1), (0, 2), (1, 2)]): [19, 22, 41, 44]
+k=4 rules=900 first_length={1: 450, 2: 226, 3: 100, 4: 106, 5: 18}
+k=4 rules_noninjective_at_n={1: 450, 2: 676, 3: 648, 4: 876, 5: 876, 6: 892, 7: 900, 8: 900, 9: 900, 10: 900, 11: 900, 12: 900, 13: 900, 14: 900, 15: 900, 16: 900}
+k=4 every_multiple_of_4_from_k=876 every_even_from_k=868 distinct_patterns=11
+  pattern count=450 lengths=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=116 lengths=[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=98 lengths=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=94 lengths=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=86 lengths=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=18 lengths=[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=12 lengths=[2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=8 lengths=[3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=8 lengths=[4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=6 lengths=[3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+k=4 example_rules_with_largest_first_length (ANF bit masks over monomials [(0,), (1,), (2,), (3,), (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]): [482, 484, 487, 491]
+k=5 rules=30776 first_length={1: 15388, 2: 7696, 3: 3365, 4: 3735, 5: 548, 6: 40, 7: 4}
+k=5 rules_noninjective_at_n={1: 15388, 2: 23084, 3: 22121, 4: 29816, 5: 28961, 6: 30468, 7: 30711, 8: 30776, 9: 30767, 10: 30772, 11: 30764, 12: 30776, 13: 30764, 14: 30772, 15: 30772, 16: 30776}
+k=5 every_multiple_of_4_from_k=30776 every_even_from_k=30468 distinct_patterns=31
+  pattern count=15388 lengths=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=3732 lengths=[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=3068 lengths=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=3004 lengths=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=2695 lengths=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=572 lengths=[2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=480 lengths=[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=421 lengths=[4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=348 lengths=[2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=331 lengths=[3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=295 lengths=[3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=157 lengths=[4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=70 lengths=[4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=68 lengths=[5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=40 lengths=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=33 lengths=[3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=12 lengths=[2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=8 lengths=[2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=8 lengths=[2, 3, 4, 6, 8, 9, 10, 12, 14, 15, 16]
+  pattern count=8 lengths=[4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=7 lengths=[3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[4, 8, 12, 16]
+  pattern count=4 lengths=[2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=4 lengths=[2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=2 lengths=[4, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=2 lengths=[4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=2 lengths=[4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pattern count=1 lengths=[4, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16]
+k=5 example_rules_with_largest_first_length (ANF bit masks over monomials [(0,), (1,), (2,), (3,), (4,), (0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]): [21286, 21292, 21303, 21309]
+ALL_DONE
+exit 0
+QUADCA_DONE
