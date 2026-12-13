@@ -6,6 +6,8 @@ Yitzchak Shmalo
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25111269
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25164252
+
 ## Abstract
 
 Haugland and Omland asked whether a proper lifting, a local rule that induces a bijection on cyclic words of every
