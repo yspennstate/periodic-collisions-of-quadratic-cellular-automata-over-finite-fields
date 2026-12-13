@@ -44,8 +44,7 @@ Haugland and Omland call $f$ a \emph{proper lifting} if $f$ depends on its first
 $k$) and $F_n$ is a bijection for every $n\ge k$; the cellular automaton $F$ is then reversible \cite{HO26}. Such maps
 are shift-invariant S-boxes with a short local description, and they are studied for their cryptographic properties
 \cite{HO25,HO26}. The best known example is not a proper lifting: Daemen's map $\chi(x_1,x_2,x_3)=x_1+(1+x_2)x_3$, used
-in Keccak \cite{BDPV}, induces a bijection of $\F^n$ for odd $n$ and not for even $n$ \cite{Da95},
-\cite[Example~3.2(i)]{HO25}.
+in Keccak \cite{BDPV}, induces a bijection of $\F^n$ for odd $n$ and not for even $n$ \cite{Da95}, \cite[Example~3.2(i)]{HO25}. The iterates of $\chi$ compose like polynomials, and shift-invariant permutations of $\F^n$ with this property were studied by Lyu, Zheng, Yuan and Hu \cite{LZYH} and by Kriepke \cite{Kr}.
 An affine Boolean function is a proper lifting only when its diameter is one \cite[Proposition~1.2]{HO26}. Patt's
 function $x_2+x_1(1+x_3)x_4$ is a proper lifting of algebraic degree three, and up to elementary equivalence it is the
 only nonaffine proper lifting with $k\le4$ \cite{Pa}, \cite[Example~3.2(ii)]{HO25}; by
@@ -61,8 +60,7 @@ together with the least possible degree as a function of the diameter. For radiu
 every rule of degree exactly two is non-injective on every cyclic word of length $n\ge 8$ divisible by four
 \cite[Theorem~9.4 and Corollary~9.5]{Fu}, by a structural classification of the $65{,}472$ such rules together with a
 finite certificate. Over the fields $\Z/p\Z$ with $p\ge 3$, Ben~Ramdhane, Dennunzio, Margara and Menara showed that a
-cellular automaton whose local rule is a quadratic form is not surjective \cite[Corollary~1]{BDMM}. Their pairing
-argument uses $f(-u)=f(u)$ and has no binary analogue.
+cellular automaton whose local rule is a quadratic form is not surjective \cite[Corollary~1]{BDMM}. Their pairing argument uses $f(-u)=f(u)$ and has no binary analogue. On the side of openness, Haugland, Larsen, Omland and Rustad \cite{HLOR} gave a checkable criterion for a one-dimensional cellular automaton to be open and locally eventually onto.
 
 Zixuan He answered the question in the negative for every diameter \cite[Theorem~1]{He}. For a rule of degree exactly
 two he chooses the difference of two configurations so that, in the equation for equal images, the leftmost variable of the
@@ -351,11 +349,11 @@ permutivity, surjectivity and reversibility}, preprint, arXiv:2504.15949v3, 2026
 
 \bibitem{BDPV}
 G.~Bertoni, J.~Daemen, M.~Peeters and G.~Van~Assche, \emph{Keccak sponge function family main document}, submission to
-NIST (Round~2), 2009.
+NIST (Round~2), 2009. \url{https://keccak.team/obsolete/Keccak-main-2.0.pdf}
 
 \bibitem{Da95}
 J.~Daemen, \emph{Cipher and hash function design strategies based on linear and differential cryptanalysis}, PhD
-thesis, KU Leuven, 1995.
+thesis, KU Leuven, 1995, \url{https://cs.ru.nl/~joan/papers/JDA_Thesis_1995.pdf}.
 
 \bibitem{Fu}
 H.~Fu, \emph{Finite-ring obstructions for quadratic binary radius-two cellular automata}, preprint, arXiv:2609.35921v1,
@@ -376,7 +374,7 @@ J.~K.~Haugland and T.~Omland, \emph{New classes of reversible cellular automata}
 
 \bibitem{Moore}
 E.~F.~Moore, \emph{Machine models of self-reproduction}, in: Mathematical Problems in the Biological Sciences, Proc.\
-Sympos.\ Appl.\ Math.\ \textbf{14}, Amer.\ Math.\ Soc., Providence, RI, 1962, 17--33.
+Sympos.\ Appl.\ Math.\ \textbf{14}, Amer.\ Math.\ Soc., Providence, RI, 1962, 17--33. \url{https://doi.org/10.1090/psapm/014/9961}
 
 \bibitem{Myhill}
 J.~Myhill, \emph{The converse of Moore's Garden-of-Eden theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{14} (1963),
@@ -386,6 +384,15 @@ J.~Myhill, \emph{The converse of Moore's Garden-of-Eden theorem}, Proc.\ Amer.\ 
 Y.~N.~Patt, \emph{Injections of neighborhood size three and four on the set of configurations from the infinite
 one-dimensional tessellation automata of two-state cells}, unpublished report, 1971.
 \url{https://apps.dtic.mil/sti/citations/AD0748072}
+
+\bibitem{LZYH}
+C.~Lyu, D.~Zheng, M.~Yuan and L.~Hu, \emph{Shift-invariant permutations with polynomial composition: construction and algebraic structure}, preprint, 2026. \url{https://arxiv.org/abs/2609.31174}
+
+\bibitem{Kr}
+B.~Kriepke, \emph{Shift-invariant functions with the polynomial composition property}, preprint, 2026. \url{https://arxiv.org/abs/2611.41513}
+
+\bibitem{HLOR}
+J.~K.~Haugland, N.~S.~Larsen, T.~Omland and H.~G.~Rustad, \emph{Locally eventually onto cellular automata}, preprint, 2026. \url{https://arxiv.org/abs/2610.33131}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
@@ -402,22 +409,24 @@ Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
 \end{thebibliography}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~2.3 of \cite{HO26} was taken. Two OpenAI Codex sessions (model
-gpt-6.2-sol) worked on it: one proposed Theorem~\ref{thm:period2} and Lemma~\ref{lem:affine} and the proof of
-Theorem~\ref{thm:full} given here, wrote these proofs and wrote the script \texttt{check\_collisions.py}; the other refereed them once, working from the
-manuscript alone, gave a second derivation of the period bound and wrote a check of its own. A Claude Opus 5.5
-(Anthropic) session, consulting a second Claude model acting as reviewer, checked the proofs line by line and the
-citations against the sources, proposed and proved Theorem~\ref{thm:fields}, wrote the script
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~2.3 of \cite{HO26} was taken, and directed the work
+of the agents. The question, the definitions of proper and almost liftings and the computations for diameter at most
+seven are due to Haugland and Omland \cite{HO25,HO26}. Patt found his function \cite{Pa}, and Daemen studied $\chi$
+\cite{Da95}. Zixuan He proved Theorem~\ref{thm:full}, and the choice of the difference of the two configurations in
+our proofs is his \cite{He}. Fu proved the case $k=5$ for all lengths divisible by four \cite{Fu}. Ben~Ramdhane,
+Dennunzio, Margara and Menara proved non-surjectivity for quadratic forms over $\mathbb F_p$ with $p$ odd \cite{BDMM}.
+The contribution of this paper is Theorems~\ref{thm:period}, \ref{thm:period2} and~\ref{thm:fields}. 
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. Two OpenAI Codex agents worked on this paper: one proposed Theorem~\ref{thm:period2} and Lemma~\ref{lem:affine} and the proof of
+Theorem~\ref{thm:full} given here, wrote these proofs and wrote the script \texttt{check\_collisions.py}; the other
+refereed them once, working from the manuscript alone, gave a second derivation of the period bound and wrote a check
+of its own. A Claude Opus 5.5 agent, consulting a second Claude model acting as reviewer, checked the proofs line by
+line and the citations against the sources, proposed and proved Theorem~\ref{thm:fields}, wrote the script
 \texttt{check\_lengths.py}, and wrote the present text, including Corollary~\ref{cor:lifting}, Example~\ref{ex:chi}
-and the open problems. The question, the definitions of proper and almost liftings and the computations for diameter
-at most seven are due to Haugland and Omland \cite{HO25,HO26}. Patt found his function \cite{Pa}, and Daemen studied
-$\chi$ \cite{Da95}. Zixuan He proved Theorem~\ref{thm:full}, and the choice of the difference of the two configurations in our proofs
-is his \cite{He}. Fu proved the case $k=5$ for all lengths divisible by four \cite{Fu}. Ben~Ramdhane, Dennunzio,
-Margara and Menara proved non-surjectivity for quadratic forms over $\mathbb F_p$ with $p$ odd \cite{BDMM}. The contribution of this paper is Theorems~\ref{thm:period}, \ref{thm:period2}
-and~\ref{thm:fields}. No proof assistant was used. The human author directed and authorized the final release
-of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
-scholarly responsibility.
+and the open problems. No proof assistant was used. The author directed and authorized the release of this paper,
+stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
